@@ -9,19 +9,19 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--navy:#193A55;--navy2:#24527a;--bg:#f3f5f8;--card:#fff;--txt:#1d2733;--mut:#6b7785;--line:#dde3ea;--red:#c0392b;--orange:#d9822b;--green:#2e8b57;--grey:#8a96a3}
+:root{--navy:#193A55;--navy2:#24527a;--bg:#f3f5f8;--card:#fff;--txt:#1d2733;--mut:#6b7785;--line:#dde3ea;--red:#c0392b;--orange:#d9822b;--green:#2e8b57;--grey:#8a96a3;--blue:#2f6fb3}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
-header{background:var(--navy);color:#fff;padding:10px 14px calc(10px);position:sticky;top:0;z-index:5}
-.hrow{display:flex;align-items:center;gap:10px}
+header{background:var(--navy);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;gap:8px}
 .hrow h1{font-size:18px;margin:0;flex:1;font-weight:600}
 .hrow h1 small{font-weight:400;opacity:.7;font-size:12px;margin-left:6px}
 .ibtn{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer}
-.search{margin-top:8px;display:flex;gap:8px}
-.search input,.search select{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:none;font-size:14px}
-.search select{flex:0 0 auto}
+.search{margin-top:8px;display:flex;gap:6px}
+.search input,.search select{flex:1;min-width:0;padding:8px 8px;border-radius:8px;border:none;font-size:14px}
+.search select{flex:0 1 auto;max-width:34%}
 .chips{display:flex;gap:6px;padding:10px 14px 4px;overflow-x:auto}
-.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 11px;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 11px;font-size:13px;white-space:nowrap;cursor:pointer;color:var(--txt)}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 main{padding:6px 14px 40px;max-width:900px;margin:0 auto}
 .item{display:flex;gap:10px;background:var(--card);border-radius:10px;padding:9px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer;align-items:center}
@@ -31,10 +31,10 @@ main{padding:6px 14px 40px;max-width:900px;margin:0 auto}
 .imeta{font-size:12px;color:var(--mut);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .price{font-weight:700;font-size:15px;color:var(--navy);white-space:nowrap}
 .badge{font-size:11px;padding:2px 7px;border-radius:10px;color:#fff}
-.b-republier{background:var(--orange)}.b-en_vente{background:var(--green)}.b-vendu{background:var(--grey)}
+.b-republier{background:var(--orange)}.b-en_vente{background:var(--green)}.b-vendu{background:var(--grey)}.b-a_publier{background:var(--blue)}
+.pf{font-size:10px;font-weight:700;border:1px solid var(--navy2);color:var(--navy2);border-radius:4px;padding:0 4px}
 .ph{font-size:11px;color:var(--mut)}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
-/* modal */
 .ov{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:20;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto}
 .md{background:#fff;width:100%;max-width:720px;min-height:100%;padding:0 0 30px}
 @media(min-width:760px){.md{min-height:auto;margin:30px 0;border-radius:12px}}
@@ -47,45 +47,61 @@ main{padding:6px 14px 40px;max-width:900px;margin:0 auto}
 label{font-size:12px;color:var(--mut);display:block}
 label input,label select,label textarea{display:block;width:100%;margin-top:2px;padding:7px 8px;border:1px solid var(--line);border-radius:7px;font-size:14px;font-family:inherit;background:#fff;color:var(--txt)}
 .gen{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre-wrap;font-size:13px;line-height:1.4}
-.genhead{display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px}
+.genhead{display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px;gap:8px}
+.warn{color:var(--red);font-weight:600}
 .btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:9px 13px;font-size:14px;cursor:pointer}
 .btn.sec2{background:#e7edf4;color:var(--navy)}
-.btn.warn{background:var(--red)}
+.btn.red{background:var(--red)}
 .btn.sm{padding:5px 10px;font-size:12px}
 .btn:disabled{opacity:.45}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
 .photos{display:flex;gap:8px;flex-wrap:wrap}
 .pbox{position:relative;width:86px}
 .pbox img{width:86px;height:110px;object-fit:cover;border-radius:6px;display:block;background:#eee}
 .pbox .pact{display:flex;justify-content:space-between;margin-top:3px}
 .pbox button{border:1px solid var(--line);background:#fff;border-radius:5px;font-size:12px;padding:1px 6px;cursor:pointer}
+.pfbox{border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:8px}
+.pfbox b{color:var(--navy)}
 .steps li{margin-bottom:14px}
 .steps{padding-left:20px;margin:0}
 .note{font-size:12px;color:var(--mut)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1d2733;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
-.menu a,.menu button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:13px 14px;font-size:15px;color:var(--txt);cursor:pointer}
+.menu button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:13px 14px;font-size:15px;color:var(--txt);cursor:pointer}
 .hist{font-size:12px;color:var(--mut);margin:4px 0 0;padding-left:18px}
+.pick{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.pick input{width:20px;height:20px;flex:0 0 20px}
+.pick img,.pick .noimg{width:34px;height:46px;object-fit:cover;border-radius:4px;background:#e8ecf1;flex:0 0 34px}
+.pick .pl{flex:1;min-width:0}
 </style>
 </head>
 <body>
 <header>
-  <div class="hrow"><h1>AbsoluTCG Ventes<small>V1.0</small></h1><button class="ibtn" id="bMenu" type="button">☰</button></div>
-  <div class="search"><input id="q" type="search" placeholder="Rechercher (nom, extension, société…)"><select id="sort"><option value="age">Plus anciennes</option><option value="prix">Prix ↓</option><option value="nom">Nom</option></select></div>
+  <div class="hrow"><h1>AbsoluTCG Ventes<small>V1.1</small></h1><button class="ibtn" id="bAdd" type="button" aria-label="Ajouter">＋</button><button class="ibtn" id="bMenu" type="button" aria-label="Menu">☰</button></div>
+  <div class="search"><input id="q" type="search" placeholder="Rechercher…"><select id="cat"><option value="">Tout</option><option value="gradee">Gradées</option><option value="non_gradee">Non gradées</option><option value="scelle">Scellés</option></select><select id="sort"><option value="age">Anciennes</option><option value="prix">Prix ↓</option><option value="nom">Nom</option></select></div>
 </header>
 <div class="chips" id="chips"></div>
 <main id="list"></main>
 <div class="toast" id="toast"></div>
-<input type="file" id="fImport" accept="application/json,.json" hidden>
+<input type="file" id="fImport" accept="application/json,.json" style="display:none">
+<input type="file" id="fAbs" accept="application/json,.json" style="display:none">
 <script>
 "use strict";
-const APP_VERSION='1.0';
-const SEED=[{"id": "excel-grade-18", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu V", "numero": "154", "rarete": "", "extension": "Stars Étincelantes", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 459, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh9/154/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-21", "src": "AbsoluTCG", "cat": "gradee", "nom": "Reshiram ex", "numero": "173", "rarete": "BWR", "extension": "Flamme Blanche", "version": "FR", "societe": "Collect Aura", "note": "9.5", "cert": "", "prix": 439, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv10.5w/173/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-26", "src": "AbsoluTCG", "cat": "gradee", "nom": "Nymphali ex", "numero": "156", "rarete": "", "extension": "Évolutions Prismatiques", "version": "FR", "societe": "CCC", "note": "9.5", "cert": "", "prix": 369, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08.5/156/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-36", "src": "AbsoluTCG", "cat": "gradee", "nom": "Mentali ex", "numero": "155", "rarete": "", "extension": "Évolutions Prismatiques", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 329, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08.5/155/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-41", "src": "AbsoluTCG", "cat": "gradee", "nom": "Latias ex", "numero": "239", "rarete": "", "extension": "Étincelles Déferlantes", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 259, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08/239/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-47", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu VSTAR", "numero": "SWSH262", "rarete": "", "extension": "Promo SWSH", "version": "FR", "societe": "Collect Aura", "note": "9.5", "cert": "", "prix": 209, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swshp/SWSH262/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-48", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu VSTAR", "numero": "SWSH262", "rarete": "", "extension": "Promo SWSH", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 229, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swshp/SWSH262/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-54", "src": "AbsoluTCG", "cat": "gradee", "nom": "Gardevoir ex", "numero": "233", "rarete": "", "extension": "Destinées de Paldea", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 229, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv04.5/233/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-61", "src": "AbsoluTCG", "cat": "gradee", "nom": "Zoroark", "numero": "143", "rarete": "", "extension": "Flamme Blanche", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 219, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv10.5w/143/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-62", "src": "AbsoluTCG", "cat": "gradee", "nom": "Suicune V", "numero": "GG38", "rarete": "", "extension": "Zénith Suprême", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 179, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://images.tcggo.com/tcggo/storage/3840/suicune-v-crz-gg38-crown-zenith-pokemon.png", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-63", "src": "AbsoluTCG", "cat": "gradee", "nom": "Pikachu & Zekrom GX", "numero": "33", "rarete": "", "extension": "", "version": "FR", "societe": "Collect Aura", "note": "8", "cert": "", "prix": 139, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-69", "src": "AbsoluTCG", "cat": "gradee", "nom": "Phyllali Vstar", "numero": "GG35", "rarete": "", "extension": "Zénith Suprême", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 169, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://images.tcggo.com/tcggo/storage/3837/leafeon-vstar-crz-gg35-crown-zenith-pokemon.png", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-70", "src": "AbsoluTCG", "cat": "gradee", "nom": "Artikodin de Galar V", "numero": "170", "rarete": "", "extension": "Règne de Glace", "version": "FR", "societe": "Collect Aura", "note": "9.5", "cert": "", "prix": 169, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh6/170/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-81", "src": "AbsoluTCG", "cat": "gradee", "nom": "Détermination de Lilie", "numero": "91", "rarete": "", "extension": "m1L", "version": "JP", "societe": "CCC", "note": "10", "cert": "", "prix": 169, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-94", "src": "AbsoluTCG", "cat": "gradee", "nom": "Plumeline ex", "numero": "24", "rarete": "", "extension": "Promo MEP", "version": "FR", "societe": "CCC", "note": "10G", "cert": "", "prix": 124, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-95", "src": "AbsoluTCG", "cat": "gradee", "nom": "Aventure de Luth", "numero": "236", "rarete": "", "extension": "Rivalités Destinées", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 119, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv10/236/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-101", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu V", "numero": "SWSH260", "rarete": "", "extension": "Promo SWSH", "version": "FR", "societe": "Collect Aura", "note": "9", "cert": "", "prix": 139, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swshp/SWSH260/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-102", "src": "AbsoluTCG", "cat": "gradee", "nom": "Conviction de mortimer", "numero": "211", "rarete": "", "extension": "Forces Temporelles", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 129, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv05/211/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-109", "src": "AbsoluTCG", "cat": "gradee", "nom": "Carapuce", "numero": "148", "rarete": "", "extension": "Couronne Stellaire", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 109, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv07/148/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-111", "src": "AbsoluTCG", "cat": "gradee", "nom": "Artikodin", "numero": "161", "rarete": "", "extension": "Aventures Ensemble", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 119, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv09/161/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-126", "src": "AbsoluTCG", "cat": "gradee", "nom": "Zacian", "numero": "186", "rarete": "", "extension": "Aventures Ensemble", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 79, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv09/186/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-128", "src": "AbsoluTCG", "cat": "gradee", "nom": "Arbok", "numero": "176", "rarete": "", "extension": "Forces Temporelles", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 89, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv05/176/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-129", "src": "AbsoluTCG", "cat": "gradee", "nom": "charmina V", "numero": "186", "rarete": "", "extension": "Évolution Céleste", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 99, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh7/186/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-130", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu V", "numero": "153", "rarete": "", "extension": "Stars Étincelantes", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 89, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh9/153/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-132", "src": "AbsoluTCG", "cat": "gradee", "nom": "Ronflex", "numero": "224", "rarete": "", "extension": "Règne de Glace", "version": "FR", "societe": "PSA", "note": "8", "cert": "", "prix": 95, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh6/224/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-134", "src": "AbsoluTCG", "cat": "gradee", "nom": "Raichu et Raichu d’Alola GX", "numero": "54", "rarete": "", "extension": "Harmonie des Esprits", "version": "FR", "societe": "Collect Aura", "note": "8", "cert": "", "prix": 69, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-136", "src": "AbsoluTCG", "cat": "gradee", "nom": "Tetarte", "numero": "176", "rarete": "", "extension": "151", "version": "FR", "societe": "CCC", "note": "9.5", "cert": "", "prix": 79, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv03.5/176/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-137", "src": "AbsoluTCG", "cat": "gradee", "nom": "Trihoxydre ex", "numero": "240", "rarete": "", "extension": "Étincelles Déferlantes", "version": "FR", "societe": "CCC", "note": "9.5", "cert": "", "prix": 79, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08/240/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-139", "src": "AbsoluTCG", "cat": "gradee", "nom": "Pikachu", "numero": "88", "rarete": "", "extension": "Promo EV", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 69, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/svp/088/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-145", "src": "AbsoluTCG", "cat": "gradee", "nom": "Emolga", "numero": "RC23", "rarete": "", "extension": "Legendary Treasures", "version": "FR", "societe": "AFG", "note": "8.5", "cert": "", "prix": 130, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-147", "src": "AbsoluTCG", "cat": "gradee", "nom": "Amphinobi", "numero": "132", "rarete": "", "extension": "Promo EV", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 65, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/svp/132/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-150", "src": "AbsoluTCG", "cat": "gradee", "nom": "Noctali Vmax", "numero": "95", "rarete": "", "extension": "Évolution Céleste", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 65, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh7/95/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-153", "src": "AbsoluTCG", "cat": "gradee", "nom": "Pikachu", "numero": "131", "rarete": "", "extension": "Destinées de Paldea", "version": "FR", "societe": "PSA", "note": "9", "cert": "", "prix": 80, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv04.5/131/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-156", "src": "AbsoluTCG", "cat": "gradee", "nom": "Artikodin de Galar V", "numero": "169", "rarete": "", "extension": "Règne de Glace", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 59, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh6/169/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-158", "src": "AbsoluTCG", "cat": "gradee", "nom": "Zekrom", "numero": "TG05", "rarete": "", "extension": "Stars Étincelantes", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 69, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-159", "src": "AbsoluTCG", "cat": "gradee", "nom": "Steelix", "numero": "150", "rarete": "", "extension": "Méga-Évolution", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 49, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/me/me01/150/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-170", "src": "AbsoluTCG", "cat": "gradee", "nom": "Malvalame", "numero": "197", "rarete": "", "extension": "Étincelles Déferlantes", "version": "FR", "societe": "Collect Aura", "note": "9.5", "cert": "", "prix": 39, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08/197/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-171", "src": "AbsoluTCG", "cat": "gradee", "nom": "Meloetta ex", "numero": "RC25", "rarete": "", "extension": "Legendary Treasures", "version": "FR", "societe": "AFG", "note": "8.5", "cert": "", "prix": 50, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-182", "src": "AbsoluTCG", "cat": "gradee", "nom": "Reshiram ex", "numero": "158", "rarete": "FA", "extension": "Flamme Blanche", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 39, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv10.5w/158/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-185", "src": "AbsoluTCG", "cat": "gradee", "nom": "Rampe-Aile", "numero": "203", "rarete": "", "extension": "Faille Paradoxe", "version": "FR", "societe": "Collect Aura", "note": "9", "cert": "", "prix": 19, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv04/203/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}];
+const APP_VERSION='1.1';
+const SEED=[{"id": "excel-grade-18", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu V", "numero": "154", "rarete": "", "extension": "Stars Étincelantes", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 459, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh9/154/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-21", "src": "AbsoluTCG", "cat": "gradee", "nom": "Reshiram ex", "numero": "173", "rarete": "BWR", "extension": "Flamme Blanche", "version": "FR", "societe": "Collect Aura", "note": "9.5", "cert": "", "prix": 439, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv10.5w/173/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-26", "src": "AbsoluTCG", "cat": "gradee", "nom": "Nymphali ex", "numero": "156", "rarete": "", "extension": "Évolutions Prismatiques", "version": "FR", "societe": "CCC", "note": "9.5", "cert": "", "prix": 369, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08.5/156/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-36", "src": "AbsoluTCG", "cat": "gradee", "nom": "Mentali ex", "numero": "155", "rarete": "", "extension": "Évolutions Prismatiques", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 329, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08.5/155/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-41", "src": "AbsoluTCG", "cat": "gradee", "nom": "Latias ex", "numero": "239", "rarete": "", "extension": "Étincelles Déferlantes", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 259, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08/239/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-47", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu VSTAR", "numero": "SWSH262", "rarete": "", "extension": "Promo SWSH", "version": "FR", "societe": "Collect Aura", "note": "9.5", "cert": "", "prix": 209, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swshp/SWSH262/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-48", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu VSTAR", "numero": "SWSH262", "rarete": "", "extension": "Promo SWSH", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 229, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swshp/SWSH262/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-54", "src": "AbsoluTCG", "cat": "gradee", "nom": "Gardevoir ex", "numero": "233", "rarete": "", "extension": "Destinées de Paldea", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 229, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv04.5/233/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-61", "src": "AbsoluTCG", "cat": "gradee", "nom": "Zoroark", "numero": "143", "rarete": "", "extension": "Flamme Blanche", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 219, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv10.5w/143/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-62", "src": "AbsoluTCG", "cat": "gradee", "nom": "Suicune V", "numero": "GG38", "rarete": "", "extension": "Zénith Suprême", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 179, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh12.5/GG38/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-63", "src": "AbsoluTCG", "cat": "gradee", "nom": "Pikachu & Zekrom GX", "numero": "33", "rarete": "", "extension": "", "version": "FR", "societe": "Collect Aura", "note": "8", "cert": "", "prix": 139, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-69", "src": "AbsoluTCG", "cat": "gradee", "nom": "Phyllali Vstar", "numero": "GG35", "rarete": "", "extension": "Zénith Suprême", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 169, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh12.5/GG35/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-70", "src": "AbsoluTCG", "cat": "gradee", "nom": "Artikodin de Galar V", "numero": "170", "rarete": "", "extension": "Règne de Glace", "version": "FR", "societe": "Collect Aura", "note": "9.5", "cert": "", "prix": 169, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh6/170/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-81", "src": "AbsoluTCG", "cat": "gradee", "nom": "Détermination de Lilie", "numero": "91", "rarete": "", "extension": "m1L", "version": "JP", "societe": "CCC", "note": "10", "cert": "", "prix": 169, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-94", "src": "AbsoluTCG", "cat": "gradee", "nom": "Plumeline ex", "numero": "24", "rarete": "", "extension": "Promo MEP", "version": "FR", "societe": "CCC", "note": "10G", "cert": "", "prix": 124, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-95", "src": "AbsoluTCG", "cat": "gradee", "nom": "Aventure de Luth", "numero": "236", "rarete": "", "extension": "Rivalités Destinées", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 119, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv10/236/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-101", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu V", "numero": "SWSH260", "rarete": "", "extension": "Promo SWSH", "version": "FR", "societe": "Collect Aura", "note": "9", "cert": "", "prix": 139, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swshp/SWSH260/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-102", "src": "AbsoluTCG", "cat": "gradee", "nom": "Conviction de mortimer", "numero": "211", "rarete": "", "extension": "Forces Temporelles", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 129, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv05/211/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-109", "src": "AbsoluTCG", "cat": "gradee", "nom": "Carapuce", "numero": "148", "rarete": "", "extension": "Couronne Stellaire", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 109, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv07/148/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-111", "src": "AbsoluTCG", "cat": "gradee", "nom": "Artikodin", "numero": "161", "rarete": "", "extension": "Aventures Ensemble", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 119, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv09/161/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-126", "src": "AbsoluTCG", "cat": "gradee", "nom": "Zacian", "numero": "186", "rarete": "", "extension": "Aventures Ensemble", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 79, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv09/186/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-128", "src": "AbsoluTCG", "cat": "gradee", "nom": "Arbok", "numero": "176", "rarete": "", "extension": "Forces Temporelles", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 89, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv05/176/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-129", "src": "AbsoluTCG", "cat": "gradee", "nom": "charmina V", "numero": "186", "rarete": "", "extension": "Évolution Céleste", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 99, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh7/186/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-130", "src": "AbsoluTCG", "cat": "gradee", "nom": "Dracaufeu V", "numero": "153", "rarete": "", "extension": "Stars Étincelantes", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 89, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh9/153/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-132", "src": "AbsoluTCG", "cat": "gradee", "nom": "Ronflex", "numero": "224", "rarete": "", "extension": "Règne de Glace", "version": "FR", "societe": "PSA", "note": "8", "cert": "", "prix": 95, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh6/224/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-134", "src": "AbsoluTCG", "cat": "gradee", "nom": "Raichu et Raichu d’Alola GX", "numero": "54", "rarete": "", "extension": "Harmonie des Esprits", "version": "FR", "societe": "Collect Aura", "note": "8", "cert": "", "prix": 69, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-136", "src": "AbsoluTCG", "cat": "gradee", "nom": "Tetarte", "numero": "176", "rarete": "", "extension": "151", "version": "FR", "societe": "CCC", "note": "9.5", "cert": "", "prix": 79, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv03.5/176/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-137", "src": "AbsoluTCG", "cat": "gradee", "nom": "Trihoxydre ex", "numero": "240", "rarete": "", "extension": "Étincelles Déferlantes", "version": "FR", "societe": "CCC", "note": "9.5", "cert": "", "prix": 79, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08/240/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-139", "src": "AbsoluTCG", "cat": "gradee", "nom": "Pikachu", "numero": "88", "rarete": "", "extension": "Promo EV", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 69, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/svp/88/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-145", "src": "AbsoluTCG", "cat": "gradee", "nom": "Emolga", "numero": "RC23", "rarete": "", "extension": "Legendary Treasures", "version": "FR", "societe": "AFG", "note": "8.5", "cert": "", "prix": 130, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-147", "src": "AbsoluTCG", "cat": "gradee", "nom": "Amphinobi", "numero": "132", "rarete": "", "extension": "Promo EV", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 65, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/svp/132/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-150", "src": "AbsoluTCG", "cat": "gradee", "nom": "Noctali Vmax", "numero": "95", "rarete": "", "extension": "Évolution Céleste", "version": "FR", "societe": "PCA", "note": "9.5", "cert": "", "prix": 65, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh7/95/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-153", "src": "AbsoluTCG", "cat": "gradee", "nom": "Pikachu", "numero": "131", "rarete": "", "extension": "Destinées de Paldea", "version": "FR", "societe": "PSA", "note": "9", "cert": "", "prix": 80, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv04.5/131/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-156", "src": "AbsoluTCG", "cat": "gradee", "nom": "Artikodin de Galar V", "numero": "169", "rarete": "", "extension": "Règne de Glace", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 59, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh6/169/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-158", "src": "AbsoluTCG", "cat": "gradee", "nom": "Zekrom", "numero": "TG05", "rarete": "", "extension": "Stars Étincelantes", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 69, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/swsh/swsh9/TG05/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-159", "src": "AbsoluTCG", "cat": "gradee", "nom": "Steelix", "numero": "150", "rarete": "", "extension": "Méga-Évolution", "version": "FR", "societe": "CCC", "note": "10", "cert": "", "prix": 49, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/me/me01/150/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-170", "src": "AbsoluTCG", "cat": "gradee", "nom": "Malvalame", "numero": "197", "rarete": "", "extension": "Étincelles Déferlantes", "version": "FR", "societe": "Collect Aura", "note": "9.5", "cert": "", "prix": 39, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv08/197/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-171", "src": "AbsoluTCG", "cat": "gradee", "nom": "Meloetta ex", "numero": "RC25", "rarete": "", "extension": "Legendary Treasures", "version": "FR", "societe": "AFG", "note": "8.5", "cert": "", "prix": 50, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-182", "src": "AbsoluTCG", "cat": "gradee", "nom": "Reshiram ex", "numero": "158", "rarete": "FA", "extension": "Flamme Blanche", "version": "FR", "societe": "Collect Aura", "note": "10", "cert": "", "prix": 39, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv10.5w/158/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}, {"id": "excel-grade-185", "src": "AbsoluTCG", "cat": "gradee", "nom": "Rampe-Aile", "numero": "203", "rarete": "", "extension": "Faille Paradoxe", "version": "FR", "societe": "Collect Aura", "note": "9", "cert": "", "prix": 19, "statut": "en_vente", "dateVente": null, "remarques": "", "img": "https://assets.tcgdex.net/fr/sv/sv04/203/high.webp", "vinted": {"lien": "", "datePub": null, "nbRepub": 0, "hist": []}}];
 const LISTES={"raretes": ["EX", "AR", "ALT", "R", "GOLD", "RAINBOW", "FA", "C/U", "TG", "GG", "VMAX", "VSTAR", "V", "UR", "SR", "GX", "ESCOUADE", "PROMO", "BWR"], "langues": ["FR", "EN", "JP"], "notes": ["7", "7.5", "8", "8.5", "9", "9.5", "10", "10G", "10B"], "societes": ["Collect Aura", "PCA", "PSA", "CCC", "AFG", "AP Grading", "CGG"], "extensions": [["Épée & Bouclier", "EB01"], ["Clash des Rebelles", "EB02"], ["Ténèbres Embrasées", "EB03"], ["La Voie du Maître", "EB3.5"], ["Voltage Éclatant", "EB04"], ["Destinées Radieuses", "EB4.5"], ["Styles de Combat", "EB05"], ["Règne de Glace", "EB06"], ["Évolution Céleste", "EB07"], ["Célébrations", "EB7.5"], ["Poing de Fusion", "EB08"], ["Stars Étincelantes", "EB09"], ["Astres Radieux", "EB10"], ["Pokémon GO", "EB10.5"], ["Origine Perdue", "EB11"], ["Tempête Argentée", "EB12"], ["Zénith Suprême", "EB12.5"], ["Écarlate & Violet", "EV01"], ["Évolutions à Paldea", "EV02"], ["Flammes Obsidiennes", "EV03"], ["151", "EV3.5"], ["Faille Paradoxe", "EV04"], ["Destinées de Paldea", "EV4.5"], ["Forces Temporelles", "EV05"], ["Mascarade Crépusculaire", "EV06"], ["Fable Nébuleuse", "EV6.5"], ["Couronne Stellaire", "EV07"], ["Étincelles Déferlantes", "EV08"], ["Évolutions Prismatiques", "EV8.5"], ["Aventures Ensemble", "EV09"], ["Rivalités Destinées", "EV10"], ["Flamme Blanche", "EV10.5"], ["Foudre Noire", "EV10.5"], ["Méga-Évolution", "ME01"], ["Flammes Fantasmagoriques", "ME02"], ["Héros Transcendants", "ME2.5"], ["Équilibre Parfait", "ME03"], ["Chaos Ascendant", "ME04"], ["Nuit Noire", "ME05"], ["30e Anniversaire", "ME5.5"], ["Promo EV", ""], ["Promo SWSH", ""], ["Promo MEP", ""], ["Legendary Treasures", ""]]};
 const DB_NAME='absolutcg-ventes';
+const PF={vinted:{label:'Vinted',c:'V',url:'https://www.vinted.fr/items/new'},leboncoin:{label:'Leboncoin',c:'L',url:'https://www.leboncoin.fr/deposer-une-annonce'},ebay:{label:'eBay',c:'E',url:'https://www.ebay.fr/sl/sell',max:80}};
+const PFK=['vinted','leboncoin','ebay'];
+const CAT={gradee:'Carte gradée',non_gradee:'Carte non gradée',scelle:'Produit scellé'};
+const ETATS_CARTE=['Mint','Near Mint','Excellent','Good','Light Played','Played','Poor'];
+const TYPES_SCELLE=['Booster','Blister','Tripack','Display','ETB','Coffret','Pokébox','Bundle','UPC','Autre'];
+const ETATS_SCELLE=["Neuf, sous blister d'origine","Neuf, blister légèrement abîmé","Neuf, sans blister"];
+const ABR={BRS:'Stars Étincelantes',WHT:'Flamme Blanche',PRE:'Évolutions Prismatiques',SSP:'Étincelles Déferlantes',PAF:'Destinées de Paldea',CRZ:'Zénith Suprême',CRE:'Règne de Glace',DRI:'Rivalités Destinées',TEF:'Forces Temporelles',SCR:'Couronne Stellaire',JTG:'Aventures Ensemble',EVS:'Évolution Céleste',MEW:'151',SVP:'Promo EV',MEG:'Méga-Évolution',PAR:'Faille Paradoxe',LTR:'Legendary Treasures',MEP:'Promo MEP',ASC:'Héros Transcendants'};
 let db,items=[],thumbs={},settings,filter='actives';
 
-/* ---------- IndexedDB ---------- */
+/* ---------- IndexedDB (même base qu'en V1.0) ---------- */
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('items'))d.createObjectStore('items',{keyPath:'id'});if(!d.objectStoreNames.contains('photos')){const s=d.createObjectStore('photos',{keyPath:'id'});s.createIndex('itemId','itemId');}};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 const os=(s,m)=>db.transaction(s,m||'readonly').objectStore(s);
 const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
@@ -105,103 +121,138 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 async function copy(t,label){try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}toast((label||'Texte')+' copié');}
 function loadSettings(){try{settings=Object.assign({seuil:14},JSON.parse(localStorage.getItem('atv_settings')||'{}'));}catch(e){settings={seuil:14};}}
 function saveSettings(){localStorage.setItem('atv_settings',JSON.stringify(settings));}
+const newPf=()=>({actif:false,lien:'',datePub:null,nbRepub:0,hist:[]});
 
-/* ---------- génération des annonces (Excel V3 + corrections validées) ---------- */
+/* ---------- reprise des données V1.0 ---------- */
+function migrate(it){let ch=false;
+  if(!it.cat){it.cat='gradee';ch=true;}
+  if(it.vinted&&it.vinted.actif===undefined){it.vinted.actif=true;ch=true;}
+  for(const k of PFK){if(!it[k]){it[k]=newPf();ch=true;}if(!Array.isArray(it[k].hist)){it[k].hist=[];ch=true;}}
+  if(!Array.isArray(it.ventes)){it.ventes=[];ch=true;}
+  return ch;}
+
+/* ---------- génération des annonces ---------- */
 const FLAGS={FR:'🇫🇷',EN:'🇬🇧',JP:'🇯🇵'};
 const codeOf=ext=>{const f=LISTES.extensions.find(e=>e[0]===ext);return f&&f[1]?f[1]:'';};
 const j=a=>a.filter(x=>x!=null&&String(x).trim()!=='').join(' ');
 const cNom=s=>s.split(' ').join('').split('-').join('').split('’').join('').split("'").join('').split('.').join('').split('é').join('e');
 const cSoc=s=>s.split(' ').join('').split('-').join('');
 const cExt=s=>s.split(' ').join('').split('-').join('').split('’').join('').split("'").join('').split('&').join('Et').split('é').join('e');
-function hashtags(it){const t=['#Pokemon'];const n=cNom(it.nom||''),s=cSoc(it.societe||''),e=cExt(it.extension||'');if(n)t.push('#'+n);if(s)t.push('#'+s);if(e)t.push('#'+e);t.push('#gradé');const c=codeOf(it.extension);if(c)t.push('#'+c);return t.join(' ');}
-function titre(it){return j([it.nom,it.numero,it.rarete,it.extension,it.version,'Gradée',it.societe,it.note]);}
-function description(it){
-  const L=[];
-  L.push('🔥 Carte Pokémon '+j([it.nom,it.numero,it.rarete]));
-  if(it.extension)L.push('📦 Extension : '+it.extension);
-  L.push(' '+(FLAGS[it.version]||'')+'  Version '+(it.version||''));
-  L.push('🏆 Gradée '+j([it.societe,it.note]));
-  L.push('','✅ Photos contractuelles, vous achetez exactement la carte présentée','','RMP en région parisienne possible','',"N'hésitez pas à me contacter pour toute question ou photo supplémentaire.",'',hashtags(it));
-  return L.join('\n');}
+const tags=a=>a.filter(x=>x).map(x=>'#'+x).join(' ');
+const FIN=objet=>['','✅ Photos contractuelles, vous achetez exactement '+objet,'','RMP en région parisienne possible','',"N'hésitez pas à me contacter pour toute question ou photo supplémentaire."];
+const ligneVersion=it=>' '+(FLAGS[it.version]||'')+'  Version '+(it.version||'');
+function gen(it,pf){let t,L,h;const e=it.extension||'',code=codeOf(e);
+  if(it.cat==='scelle'){
+    t=j([it.type,'Pokémon',e,it.designation,it.version,it.etatScelle==='Neuf, sans blister'?'Neuf':'Neuf Scellé']);
+    L=['📦 '+j([it.type,'Pokémon',it.designation])];if(e)L.push('✨ Extension : '+e);L.push(ligneVersion(it));if(it.etatScelle)L.push('🔒 '+it.etatScelle);
+    if(it.quantite>1)L.push('🔢 '+it.quantite+' exemplaires disponibles');
+    L=L.concat(FIN('le produit présenté'));h=tags(['Pokemon',cExt(it.type||''),cExt(e),code,'scellé']);
+  }else if(it.cat==='non_gradee'){
+    t=j([it.nom,it.numero,it.rarete,e,it.version,it.etat]);
+    L=['🔥 Carte Pokémon '+j([it.nom,it.numero,it.rarete])];if(e)L.push('📦 Extension : '+e);L.push(ligneVersion(it));if(it.etat)L.push('🔎 État : '+it.etat);L.push('🛡️ Envoi sous sleeve et toploader');
+    L=L.concat(FIN('la carte présentée'));h=tags(['Pokemon',cNom(it.nom||''),cExt(e),code]);
+  }else{
+    t=j([it.nom,it.numero,it.rarete,e,it.version,'Gradée',it.societe,it.note]);
+    L=['🔥 Carte Pokémon '+j([it.nom,it.numero,it.rarete])];if(e)L.push('📦 Extension : '+e);L.push(ligneVersion(it));L.push('🏆 Gradée '+j([it.societe,it.note]));
+    L=L.concat(FIN('la carte présentée'));h=tags(['Pokemon',cNom(it.nom||''),cSoc(it.societe||''),cExt(e),'gradé',code]);
+  }
+  if(pf==='vinted')L=L.concat(['',h]);
+  return {t,d:L.join('\n')};}
+const libelle=it=>gen(it,'vinted').t;
 
 /* ---------- statut ---------- */
-function statut(it){if(it.statut==='vendu')return 'vendu';const d=it.vinted&&it.vinted.datePub;if(!d||ageDays(d)>=settings.seuil)return 'republier';return 'en_vente';}
-const SLAB={republier:'À republier',en_vente:'À jour',vendu:'Vendue'};
+const actifs=it=>PFK.filter(k=>it[k]&&it[k].actif);
+function aRepub(it,k){const d=it[k].datePub;return !d||ageDays(d)>=settings.seuil;}
+function statut(it){if(it.statut==='vendu')return 'vendu';const A=actifs(it);if(!A.length)return 'a_publier';return A.some(k=>aRepub(it,k))?'republier':'en_vente';}
+const SLAB={republier:'À republier',en_vente:'À jour',vendu:'Vendu',a_publier:'À publier'};
 
 /* ---------- liste ---------- */
-function counts(){const c={actives:0,republier:0,en_vente:0,vendu:0};items.forEach(i=>{const s=statut(i);c[s]++;if(s!=='vendu')c.actives++;});return c;}
-function renderChips(){const c=counts();const defs=[['actives','Actives'],['republier','À republier'],['en_vente','À jour'],['vendu','Vendues']];
-  $('#chips').innerHTML=defs.map(([k,l])=>`<button type="button" class="chip${filter===k?' on':''}" data-f="${k}">${l} (${c[k]})</button>`).join('');
-  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render();});}
+function counts(L){const c={actives:0,republier:0,a_publier:0,en_vente:0,vendu:0};L.forEach(i=>{const s=statut(i);c[s]++;if(s!=='vendu')c.actives++;});return c;}
 function render(){
-  renderChips();
-  const q=$('#q').value.trim().toLowerCase();
-  let L=items.filter(i=>{const s=statut(i);if(filter==='actives'?s==='vendu':s!==filter)return false;if(!q)return true;return [i.nom,i.extension,i.societe,i.numero,i.note,i.rarete].join(' ').toLowerCase().includes(q);});
+  const cat=$('#cat').value,q=$('#q').value.trim().toLowerCase();
+  const base=items.filter(i=>!cat||i.cat===cat);
+  const c=counts(base);const defs=[['actives','Actifs'],['republier','À republier'],['a_publier','À publier'],['en_vente','À jour'],['vendu','Vendus']];
+  $('#chips').innerHTML=defs.map(([k,l])=>`<button type="button" class="chip${filter===k?' on':''}" data-f="${k}">${l} (${c[k]})</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render();});
+  let L=base.filter(i=>{const s=statut(i);if(filter==='actives'?s==='vendu':s!==filter)return false;if(!q)return true;return [i.nom,i.designation,i.type,i.extension,i.societe,i.numero,i.note,i.rarete,i.etat].join(' ').toLowerCase().includes(q);});
   const so=$('#sort').value;
-  L.sort((a,b)=>{if(so==='prix')return (b.prix||0)-(a.prix||0);if(so==='nom')return (a.nom||'').localeCompare(b.nom||'','fr');const da=a.vinted.datePub||'0000',db2=b.vinted.datePub||'0000';return da<db2?-1:da>db2?1:(b.prix||0)-(a.prix||0);});
-  if(!L.length){$('#list').innerHTML='<div class="empty">Aucune annonce dans ce filtre.</div>';return;}
-  $('#list').innerHTML=L.map(i=>{const s=statut(i);const src=thumbs[i.id]||i.img||'';const d=i.vinted.datePub;
+  const oldest=i=>{const A=actifs(i);if(!A.length)return '0000';return A.map(k=>i[k].datePub||'0000').sort()[0];};
+  L.sort((a,b)=>{if(so==='prix')return (b.prix||0)-(a.prix||0);if(so==='nom')return libelle(a).localeCompare(libelle(b),'fr');const da=oldest(a),dz=oldest(b);return da<dz?-1:da>dz?1:(b.prix||0)-(a.prix||0);});
+  if(!L.length){$('#list').innerHTML='<div class="empty">Aucun article dans ce filtre.</div>';return;}
+  $('#list').innerHTML=L.map(i=>{const s=statut(i);const src=thumbs[i.id]||i.img||'';const A=actifs(i);
+    let info;if(s==='vendu')info='Vendu le '+frDate(i.dateVente);else if(!A.length)info='Non publié';else info=A.map(k=>PF[k].label+' : '+(i[k].datePub?ageDays(i[k].datePub)+' j':'date ?')).join(' · ');
     return `<div class="item" data-id="${esc(i.id)}">${src?`<img class="thumb" loading="lazy" src="${esc(src)}" alt="" onerror="this.removeAttribute('src')">`:'<div class="thumb"></div>'}
-    <div class="ibody"><div class="ititle">${esc(titre(i))}</div><div class="imeta"><span class="badge b-${s}">${SLAB[s]}</span>
-    <span>${s==='vendu'?'Vendue le '+frDate(i.dateVente):(d?'Publiée il y a '+ageDays(d)+' j':'Date de publication inconnue')}</span>
-    ${thumbs[i.id]?'':'<span class="ph">📷 aucune photo</span>'}</div></div><div class="price">${eur(i.prix)}</div></div>`;}).join('');
+    <div class="ibody"><div class="ititle">${esc(libelle(i))}</div><div class="imeta"><span class="badge b-${s}">${SLAB[s]}</span>${A.map(k=>`<span class="pf">${PF[k].c}</span>`).join('')}<span>${esc(info)}</span>
+    ${i.cat==='scelle'&&i.quantite>1?`<span>×${i.quantite}</span>`:''}${thumbs[i.id]?'':'<span class="ph">📷 aucune photo</span>'}</div></div><div class="price">${eur(i.prix)}</div></div>`;}).join('');
   $('#list').querySelectorAll('.item').forEach(e=>e.onclick=()=>openItem(e.dataset.id));}
 async function refreshThumb(id){if(thumbs[id]){URL.revokeObjectURL(thumbs[id]);delete thumbs[id];}const p=await photosOf(id);if(p.length)thumbs[id]=URL.createObjectURL(p[0].blob);}
 
 /* ---------- fiche ---------- */
-function optList(arr,cur){const a=arr.slice();if(cur&&!a.includes(cur))a.push(cur);return '<option value=""></option>'+a.map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');}
+function optList(arr,cur,blank=true){const a=arr.slice();if(cur&&!a.includes(cur))a.push(cur);return (blank?'<option value=""></option>':'')+a.map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');}
 async function saveItem(it){it.maj=new Date().toISOString();await put('items',it);}
 function modal(html){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md">${html}</div>`;document.body.appendChild(o);document.body.style.overflow='hidden';o.close=()=>{o.remove();if(!document.querySelector('.ov'))document.body.style.overflow='';};return o;}
+const inp=(f,l,v,o={})=>`<label${o.full?' class="full"':''}>${l}<input data-f="${f}"${o.type?` type="${o.type}"`:''}${o.list?` list="${o.list}"`:''}${o.type==='number'?' inputmode="decimal" min="0" step="1"':''} value="${esc(v)}"></label>`;
+const sel=(f,l,arr,v,o={})=>`<label${o.full?' class="full"':''}>${l}<select data-f="${f}">${optList(arr,v,o.blank!==false)}</select></label>`;
+function champs(it){const ext=inp('extension','Extension',it.extension,{full:1,list:'dlExt'}),ver=sel('version','Version',LISTES.langues,it.version,{blank:false}),prix=inp('prix','Prix (€)',it.prix,{type:'number'});
+  if(it.cat==='scelle')return sel('type','Type de produit',TYPES_SCELLE,it.type)+inp('quantite','Quantité en vente',it.quantite,{type:'number'})
+    +inp('designation','Désignation (optionnelle, ex. Rugit-Lune)',it.designation,{full:1})+ext+ver+prix+sel('etatScelle','État',ETATS_SCELLE,it.etatScelle,{full:1,blank:false})
+    +inp('nom','Référence (AbsoluTCG / Cardmarket)',it.nom,{full:1});
+  if(it.cat==='non_gradee')return inp('nom','Nom',it.nom,{full:1})+inp('numero','Numéro',it.numero)+sel('rarete','Rareté',LISTES.raretes,it.rarete)+ext+ver+prix+sel('etat','État',ETATS_CARTE,it.etat,{full:1});
+  return inp('nom','Nom',it.nom,{full:1})+inp('numero','Numéro',it.numero)+sel('rarete','Rareté',LISTES.raretes,it.rarete)+ext+ver+prix
+    +sel('societe','Société',LISTES.societes,it.societe)+sel('note','Note',LISTES.notes,it.note)+inp('cert','N° de certificat',it.cert,{full:1});}
 
 async function openItem(id){
-  const it=items.find(x=>x.id===id);if(!it)return;
-  const o=modal(`<div class="mh"><button class="ibtn" type="button" data-a="close">←</button><h2>${esc(it.nom)}</h2></div>
+  const it=items.find(x=>x.id===id);if(!it)return;let pfv='vinted';
+  const o=modal(`<div class="mh"><button class="ibtn" type="button" data-a="close">←</button><h2>${esc(it.cat==='scelle'?j([it.type,it.designation])||it.nom:it.nom)}</h2></div>
   <div class="sec"><h3>Annonce générée</h3>
-    <div class="genhead"><b>Titre</b><button class="btn sm sec2" type="button" data-a="cT">Copier</button></div><div class="gen" id="gT"></div>
+    <div class="tabs">${PFK.map(k=>`<button type="button" class="chip${k===pfv?' on':''}" data-t="${k}">${PF[k].label}</button>`).join('')}</div>
+    <div class="genhead"><b>Titre <span id="tLen" class="note"></span></b><button class="btn sm sec2" type="button" data-a="cT">Copier</button></div><div class="gen" id="gT"></div>
     <div class="genhead"><b>Description</b><button class="btn sm sec2" type="button" data-a="cD">Copier</button></div><div class="gen" id="gD"></div>
-    <div class="row" style="margin-top:12px"><button class="btn" type="button" data-a="repub">🔄 Republier sur Vinted</button></div>
   </div>
+  <div class="sec"><h3>Plateformes</h3><div id="pfs"></div></div>
   <div class="sec"><h3>Photos</h3><div class="photos" id="ph"></div>
-    <div class="row" style="margin-top:8px"><label class="btn sec2" style="color:var(--navy);font-size:14px">＋ Ajouter des photos<input type="file" id="fPh" accept="image/*" multiple hidden style="display:none"></label></div>
+    <div class="row" style="margin-top:8px"><label class="btn sec2" style="color:var(--navy);font-size:14px">＋ Ajouter des photos<input type="file" id="fPh" accept="image/*" multiple style="display:none"></label></div>
     <p class="note">La 1re photo sert de photo principale. Elles sont stockées dans l'appli, sur cet appareil.</p></div>
-  <div class="sec"><h3>Carte</h3><div class="grid">
-    <label class="full">Nom<input data-f="nom" value="${esc(it.nom)}"></label>
-    <label>Numéro<input data-f="numero" value="${esc(it.numero)}"></label>
-    <label>Rareté<select data-f="rarete">${optList(LISTES.raretes,it.rarete)}</select></label>
-    <label class="full">Extension<input data-f="extension" list="dlExt" value="${esc(it.extension)}"></label>
-    <label>Version<select data-f="version">${optList(LISTES.langues,it.version)}</select></label>
-    <label>Prix Vinted (€)<input data-f="prix" type="number" inputmode="decimal" step="1" min="0" value="${esc(it.prix)}"></label>
-    <label>Société<select data-f="societe">${optList(LISTES.societes,it.societe)}</select></label>
-    <label>Note<select data-f="note">${optList(LISTES.notes,it.note)}</select></label>
-    <label class="full">N° de certificat<input data-f="cert" value="${esc(it.cert)}"></label>
+  <div class="sec"><h3>${CAT[it.cat]}</h3><div class="grid">${champs(it)}
     <label class="full">Remarques (non publiées)<textarea data-f="remarques" rows="2">${esc(it.remarques)}</textarea></label>
   </div><datalist id="dlExt">${LISTES.extensions.map(e=>`<option value="${esc(e[0])}">`).join('')}</datalist></div>
-  <div class="sec"><h3>Vinted</h3><div class="grid">
-    <label class="full">Lien de l'annonce<input data-v="lien" type="url" placeholder="https://www.vinted.fr/items/…" value="${esc(it.vinted.lien)}"></label>
-    <label>Date de publication<input data-v="datePub" type="date" value="${esc(it.vinted.datePub)}"></label>
-    <label>Republications<input disabled value="${it.vinted.nbRepub||0}"></label></div>
-    <div class="row" style="margin-top:8px"><button class="btn sm sec2" type="button" data-a="openL">Ouvrir l'annonce</button></div>
-    ${(it.vinted.hist||[]).length?`<ul class="hist">${it.vinted.hist.slice(-5).reverse().map(h=>`<li>Republiée le ${frDate(h)}</li>`).join('')}</ul>`:''}
-  </div>
-  <div class="sec row">${it.statut==='vendu'?`<span>Vendue le ${frDate(it.dateVente)}</span><button class="btn sec2" type="button" data-a="unsold">Remettre en vente</button>`:`<button class="btn warn" type="button" data-a="sold">Marquer comme vendue</button>`}
-    <span class="note">Source : AbsoluTCG (${esc(it.id)})</span></div>`);
-  const upd=()=>{o.querySelector('#gT').textContent=titre(it);o.querySelector('#gD').textContent=description(it);};upd();
+  <div class="sec row">${it.statut==='vendu'?`<span>Vendu le ${frDate(it.dateVente)}</span><button class="btn sec2" type="button" data-a="unsold">Remettre en vente</button>`:`<button class="btn red" type="button" data-a="sold">Marquer comme vendu</button>`}
+    <button class="btn sm sec2" type="button" data-a="delete">Retirer de l'appli</button></div>
+  <p class="note" style="padding:0 14px">Source : ${esc(it.src||'saisie manuelle')} (${esc(it.id)})${it.stock!=null?' · stock AbsoluTCG : '+esc(it.stock):''}</p>`);
+  const upd=()=>{const g=gen(it,pfv);o.querySelector('#gT').textContent=g.t;o.querySelector('#gD').textContent=g.d;const m=PF[pfv].max;o.querySelector('#tLen').innerHTML=`(${g.t.length}${m?' / '+m:''} car.)`+(m&&g.t.length>m?' <span class="warn">trop long pour eBay</span>':'');};
+  const drawPf=()=>{o.querySelector('#pfs').innerHTML=PFK.map(k=>{const p=it[k];return `<div class="pfbox"><div class="row" style="justify-content:space-between"><b>${PF[k].label}</b><span class="note">${p.actif?(p.datePub?'Publiée le '+frDate(p.datePub)+' ('+ageDays(p.datePub)+' j)':'Active, date inconnue'):'Non publiée'}${p.nbRepub?' · '+p.nbRepub+' republication(s)':''}</span></div>
+      ${p.actif?`<div class="grid" style="margin-top:6px"><label class="full">Lien de l'annonce<input data-p="${k}" data-k="lien" type="url" placeholder="https://…" value="${esc(p.lien)}"></label><label>Date de publication<input data-p="${k}" data-k="datePub" type="date" value="${esc(p.datePub)}"></label></div>`:''}
+      <div class="row" style="margin-top:6px">${it.statut==='vendu'?'':`<button class="btn sm" type="button" data-pub="${k}">${p.actif?'🔄 Republier':'📤 Publier'}</button>`}${p.actif?`<button class="btn sm sec2" type="button" data-open="${k}">Ouvrir l'annonce</button><button class="btn sm sec2" type="button" data-off="${k}">Annonce retirée</button>`:''}</div>
+      ${p.hist.length?`<ul class="hist">${p.hist.slice(-3).reverse().map(h=>`<li>Republiée le ${frDate(h)}</li>`).join('')}</ul>`:''}</div>`;}).join('');
+    o.querySelectorAll('[data-p]').forEach(e=>e.addEventListener('input',()=>{it[e.dataset.p][e.dataset.k]=e.value||(e.dataset.k==='lien'?'':null);later();}));
+    o.querySelectorAll('[data-pub]').forEach(b=>b.onclick=async()=>{await saveItem(it);publier(it,b.dataset.pub,()=>{drawPf();render();});});
+    o.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const l=it[b.dataset.open].lien;if(l)window.open(l,'_blank');else toast('Aucun lien enregistré');});
+    o.querySelectorAll('[data-off]').forEach(b=>b.onclick=async()=>{const k=b.dataset.off;if(!confirm(`Indiquer que l'annonce ${PF[k].label} a été supprimée ?`))return;it[k].actif=false;it[k].lien='';await saveItem(it);drawPf();render();});};
+  upd();
   let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>saveItem(it),300);};
-  o.querySelectorAll('[data-f]').forEach(e=>e.addEventListener('input',()=>{let v=e.value;if(e.dataset.f==='prix')v=v===''?null:Math.max(0,Number(v));it[e.dataset.f]=v;upd();later();}));
-  o.querySelectorAll('[data-v]').forEach(e=>e.addEventListener('input',()=>{it.vinted[e.dataset.v]=e.value||null;later();}));
+  drawPf();
+  o.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{pfv=b.dataset.t;o.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));upd();});
+  o.querySelectorAll('[data-f]').forEach(e=>e.addEventListener('input',()=>{let v=e.value;const f=e.dataset.f;if(f==='prix')v=v===''?null:Math.max(0,Number(v));if(f==='quantite')v=Math.max(1,Math.round(Number(v)||1));it[f]=v;upd();later();}));
   const close=async()=>{clearTimeout(tm);await saveItem(it);o.close();render();};
   o.querySelector('[data-a=close]').onclick=close;
-  o.querySelector('[data-a=cT]').onclick=()=>copy(titre(it),'Titre');
-  o.querySelector('[data-a=cD]').onclick=()=>copy(description(it),'Description');
-  o.querySelector('[data-a=openL]').onclick=()=>{if(it.vinted.lien)window.open(it.vinted.lien,'_blank');else toast("Aucun lien enregistré");};
-  o.querySelector('[data-a=repub]').onclick=async()=>{await saveItem(it);republish(it,()=>{o.close();openItem(it.id);});};
-  const sb=o.querySelector('[data-a=sold]');if(sb)sb.onclick=async()=>{if(!confirm('Marquer « '+it.nom+' » comme vendue ?\n\nPense à supprimer ses annonces encore actives.'))return;it.statut='vendu';it.dateVente=today();await saveItem(it);o.close();render();toast('Carte marquée vendue');};
+  o.querySelector('[data-a=cT]').onclick=()=>copy(gen(it,pfv).t,'Titre');
+  o.querySelector('[data-a=cD]').onclick=()=>copy(gen(it,pfv).d,'Description');
+  const sb=o.querySelector('[data-a=sold]');if(sb)sb.onclick=async()=>{await vendre(it);clearTimeout(tm);o.close();render();};
   const ub=o.querySelector('[data-a=unsold]');if(ub)ub.onclick=async()=>{it.statut='en_vente';it.dateVente=null;await saveItem(it);o.close();openItem(it.id);render();};
+  o.querySelector('[data-a=delete]').onclick=async()=>{if(!confirm(`Retirer « ${libelle(it)} » de l'appli ?\n\nLa fiche et ses photos seront supprimées de l'appli (rien n'est modifié sur Vinted, Leboncoin, eBay ni dans AbsoluTCG).`))return;
+    clearTimeout(tm);for(const p of await photosOf(it.id))await delK('photos',p.id);await delK('items',it.id);items=items.filter(x=>x!==it);await refreshThumb(it.id);o.close();render();toast('Article retiré');};
   o.querySelector('#fPh').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;toast('Import des photos…');let ord=(await photosOf(it.id)).reduce((m,p)=>Math.max(m,p.ord),-1);
     for(const f of fs){const blob=await shrink(f);ord++;await put('photos',{id:it.id+'#'+Date.now()+'_'+ord,itemId:it.id,ord,blob});}
     await refreshThumb(it.id);await drawPhotos(o,it);render();toast(fs.length+' photo(s) ajoutée(s)');};
   drawPhotos(o,it);
 }
+async function vendre(it){const A=actifs(it);const rappel=A.length?'\n\nPense à supprimer les annonces encore en ligne : '+A.map(k=>PF[k].label).join(', ')+'.':'';
+  if(it.cat==='scelle'&&it.quantite>1){const v=prompt(`Combien d'exemplaires vendus ? (${it.quantite} en vente)`,'1');if(v==null)return;const n=Math.round(Number(v));if(!(n>=1&&n<=it.quantite)){alert('Saisis un nombre entre 1 et '+it.quantite+'.');return;}
+    it.ventes.push({d:today(),q:n,prix:it.prix});it.quantite-=n;
+    if(it.quantite>0){await saveItem(it);alert(`${n} vendu(s). Il en reste ${it.quantite}.\n\nPense à mettre à jour la quantité sur tes annonces.`);return;}
+    it.quantite=1;}
+  else{if(!confirm(`Marquer « ${libelle(it)} » comme vendu ?`+rappel))return;it.ventes.push({d:today(),q:1,prix:it.prix});}
+  it.statut='vendu';it.dateVente=today();A.forEach(k=>{it[k].actif=false;});await saveItem(it);toast('Article marqué vendu');}
 async function drawPhotos(o,it){const box=o.querySelector('#ph');const ps=await photosOf(it.id);box.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));
   if(!ps.length){box.innerHTML='<span class="note">Aucune photo pour l\'instant.</span>';return;}
   box.innerHTML=ps.map((p,k)=>`<div class="pbox"><img src="${URL.createObjectURL(p.blob)}" alt="Photo ${k+1}"><div class="pact"><button type="button" data-l="${k}" ${k?'':'disabled'}>◀</button><button type="button" data-d="${k}">🗑</button></div></div>`).join('');
@@ -209,33 +260,72 @@ async function drawPhotos(o,it){const box=o.querySelector('#ph');const ps=await 
   box.querySelectorAll('[data-l]').forEach(b=>b.onclick=async()=>{const k=+b.dataset.l;if(!k)return;const a=ps[k-1],c=ps[k];const t=a.ord;a.ord=c.ord;c.ord=t;await put('photos',a);await put('photos',c);await refreshThumb(it.id);drawPhotos(o,it);render();});}
 async function shrink(f,max=1600){try{const bmp=await createImageBitmap(f);const r=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*r);c.height=Math.round(bmp.height*r);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const b=await new Promise(res=>c.toBlob(res,'image/jpeg',0.9));return b||f;}catch(e){return f;}}
 
-/* ---------- assistant de republication ---------- */
-async function republish(it,done){
-  const ps=await photosOf(it.id);
-  const slug=cNom(it.nom||'carte').replace(/[^A-Za-z0-9]/g,'')||'carte';
-  const files=ps.map((p,k)=>new File([p.blob],`${slug}_${k+1}.jpg`,{type:p.blob.type||'image/jpeg'}));
-  const canShare=!!(navigator.canShare&&files.length&&navigator.canShare({files}));
-  const o=modal(`<div class="mh"><button class="ibtn" type="button" data-a="x">✕</button><h2>Republier · ${esc(it.nom)}</h2></div>
-  <div class="sec"><ol class="steps">
-   <li><b>Photos</b> (${files.length})<br>${files.length?`<div class="row" style="margin-top:6px">${canShare?'<button class="btn sm" type="button" data-a="share">Partager les photos</button>':''}<button class="btn sm sec2" type="button" data-a="dl">Enregistrer les photos</button></div><span class="note">Sur téléphone : enregistre-les, puis sélectionne-les dans Vinted.</span>`:'<span class="note">⚠️ Aucune photo : ajoute-les d\'abord dans la fiche.</span>'}</li>
-   <li><b>Créer la nouvelle annonce</b><div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="new">Ouvrir Vinted (nouvel article)</button></div></li>
-   <li><b>Copier les textes</b><div class="row" style="margin-top:6px"><button class="btn sm sec2" type="button" data-a="cT">Copier le titre</button><button class="btn sm sec2" type="button" data-a="cD">Copier la description</button><button class="btn sm sec2" type="button" data-a="cP">Prix : ${eur(it.prix)}</button></div></li>
-   <li><b>Publier</b> sur Vinted, puis colle le lien de la nouvelle annonce :<label style="margin-top:6px"><input id="nl" type="url" placeholder="https://www.vinted.fr/items/…"></label></li>
-   <li><b>Supprimer l'ancienne annonce</b><div class="row" style="margin-top:6px"><button class="btn sm sec2" type="button" data-a="old" ${it.vinted.lien?'':'disabled'}>Ouvrir l'ancienne annonce</button></div>${it.vinted.lien?'':'<span class="note">Pas de lien enregistré : supprime-la depuis ton dressing.</span>'}</li>
+/* ---------- assistant de (re)publication ---------- */
+async function publier(it,k,done){
+  const p=it[k],re=p.actif,ps=await photosOf(it.id),g=gen(it,k),m=PF[k].max;
+  const slug=cNom(libelle(it)).replace(/[^A-Za-z0-9]/g,'').slice(0,40)||'article';
+  const files=ps.map((x,i)=>new File([x.blob],`${slug}_${i+1}.jpg`,{type:x.blob.type||'image/jpeg'}));
+  const o=modal(`<div class="mh"><button class="ibtn" type="button" data-a="x">✕</button><h2>${re?'Republier':'Publier'} sur ${PF[k].label}</h2></div>
+  <div class="sec"><p class="note" style="margin-top:0">${esc(g.t)}</p><ol class="steps">
+   <li><b>Photos</b> (${files.length})<br>${files.length?`<div class="row" style="margin-top:6px"><button class="btn sm sec2" type="button" data-a="dl">Enregistrer les photos</button></div><span class="note">Elles apparaîtront en haut de la galerie.</span>`:'<span class="note">⚠️ Aucune photo : ajoute-les d\'abord dans la fiche.</span>'}</li>
+   <li><b>Créer l'annonce</b><div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-a="new">Ouvrir ${PF[k].label}</button></div></li>
+   <li><b>Copier les textes</b>${m&&g.t.length>m?` <span class="warn">Titre de ${g.t.length} caractères : à raccourcir pour eBay (${m} max.)</span>`:''}<div class="row" style="margin-top:6px"><button class="btn sm sec2" type="button" data-a="cT">Copier le titre</button><button class="btn sm sec2" type="button" data-a="cD">Copier la description</button><button class="btn sm sec2" type="button" data-a="cP">Prix : ${eur(it.prix)}</button></div></li>
+   <li><b>Publier</b> sur ${PF[k].label}, puis colle le lien de la nouvelle annonce :<label style="margin-top:6px"><input id="nl" type="url" placeholder="https://…"></label></li>
+   ${re?`<li><b>Supprimer l'ancienne annonce</b><div class="row" style="margin-top:6px"><button class="btn sm sec2" type="button" data-a="old" ${p.lien?'':'disabled'}>Ouvrir l'ancienne annonce</button></div>${p.lien?'':'<span class="note">Pas de lien enregistré : supprime-la depuis ton compte.</span>'}</li>`:''}
   </ol>
-  <div class="row"><button class="btn" type="button" data-a="ok">✅ Confirmer la republication</button></div>
-  <p class="note">La confirmation enregistre la date du jour comme nouvelle date de publication.</p></div>`);
+  <div class="row"><button class="btn" type="button" data-a="ok">✅ Confirmer la ${re?'republication':'publication'}</button></div>
+  <p class="note">La confirmation enregistre la date du jour comme date de publication sur ${PF[k].label}.</p></div>`);
   const a=s=>o.querySelector(`[data-a=${s}]`);
   a('x').onclick=()=>o.close();
-  if(a('share'))a('share').onclick=async()=>{try{await navigator.share({files,title:titre(it)});}catch(e){if(e.name!=='AbortError')toast('Partage impossible, utilise « Enregistrer »');}};
-  if(a('dl'))a('dl').onclick=()=>{files.forEach((f,k)=>setTimeout(()=>{const u=URL.createObjectURL(f);const l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);},k*400));};
-  a('new').onclick=()=>window.open('https://www.vinted.fr/items/new','_blank');
-  a('cT').onclick=()=>copy(titre(it),'Titre');a('cD').onclick=()=>copy(description(it),'Description');a('cP').onclick=()=>copy(String(it.prix??''),'Prix');
-  a('old').onclick=()=>window.open(it.vinted.lien,'_blank');
-  a('ok').onclick=async()=>{if(!confirm('As-tu bien publié la nouvelle annonce et supprimé l\'ancienne ?'))return;
-    const nl=o.querySelector('#nl').value.trim();it.vinted.hist=(it.vinted.hist||[]);it.vinted.hist.push(today());it.vinted.nbRepub=(it.vinted.nbRepub||0)+1;it.vinted.datePub=today();if(nl)it.vinted.lien=nl;
-    await saveItem(it);o.close();render();toast('Republication enregistrée');if(done)done();};
+  if(a('dl'))a('dl').onclick=()=>{files.forEach((f,i)=>setTimeout(()=>{const u=URL.createObjectURL(f);const l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);},i*400));};
+  a('new').onclick=()=>window.open(PF[k].url,'_blank');
+  a('cT').onclick=()=>copy(g.t,'Titre');a('cD').onclick=()=>copy(g.d,'Description');a('cP').onclick=()=>copy(String(it.prix??''),'Prix');
+  if(a('old'))a('old').onclick=()=>window.open(p.lien,'_blank');
+  a('ok').onclick=async()=>{if(!confirm(re?'As-tu bien publié la nouvelle annonce et supprimé l\'ancienne ?':'As-tu bien publié l\'annonce ?'))return;
+    const nl=o.querySelector('#nl').value.trim();if(re){p.hist.push(today());p.nbRepub=(p.nbRepub||0)+1;}p.actif=true;p.datePub=today();if(nl)p.lien=nl;
+    await saveItem(it);o.close();render();toast(re?'Republication enregistrée':'Publication enregistrée');if(done)done();};
 }
+
+/* ---------- ajout d'articles ---------- */
+function extFromSid(sid){if(!sid)return '';const P={swshp:'Promo SWSH',svp:'Promo EV',mep:'Promo MEP'};if(P[sid])return P[sid];
+  const m=/^(swsh|sv|me)(\d+(?:\.\d+)?)([wb]?)$/.exec(sid);if(!m)return '';const n=parseFloat(m[2]);const code={swsh:'EB',sv:'EV',me:'ME'}[m[1]]+(Number.isInteger(n)?String(n).padStart(2,'0'):String(n));
+  const c=LISTES.extensions.filter(e=>e[1]===code);if(!c.length)return '';if(c.length>1&&m[3]){const w=c.find(e=>m[3]==='w'?/Blanche/.test(e[0]):/Noire/.test(e[0]));if(w)return w[0];}return c[0][0];}
+function base(id,cat){const it={id,src:'AbsoluTCG',cat,statut:'en_vente',dateVente:null,remarques:'',img:'',ventes:[],prix:null,version:'FR'};PFK.forEach(k=>it[k]=newPf());return it;}
+function fromGraded(g){const it=base(g.id,'gradee');let nom=String(g.name||'').trim(),ver='FR',rar='';
+  if(/\(jap\)/i.test(nom)){nom=nom.replace(/\s*\(jap\)/i,'');ver='JP';}const t=nom.split(' ');if(t.length>1&&['BWR','FA'].includes(t[t.length-1])){rar=t.pop();nom=t.join(' ');}
+  const h=Array.isArray(g.h)&&g.h.length?g.h[g.h.length-1]:null;
+  return Object.assign(it,{nom,numero:String(g.n||''),rarete:rar,extension:extFromSid(g.sid)||ABR[g.ep]||g.ep||g.set||'',version:ver,societe:g.co||'',note:String(g.gr||''),cert:g.cert||'',prix:h&&h.v!=null?h.v:null,img:g.img||''});}
+function fromSealed(s){const it=base(s.id,'scelle');const a=Array.isArray(s.ah)&&s.ah.length?s.ah[s.ah.length-1]:null;
+  return Object.assign(it,{nom:s.name||'',type:TYPES_SCELLE.includes(s.type)?s.type:'Autre',designation:'',extension:s.ep||'',etatScelle:ETATS_SCELLE[0],quantite:1,stock:s.qty!=null?s.qty:null,prix:a&&a[1]!=null?a[1]:null,img:s.img||''});}
+async function addItems(L){for(const it of L){await put('items',it);items.push(it);}render();}
+function openAdd(){const o=modal(`<div class="mh"><button class="ibtn" type="button" data-a="x">←</button><h2>Ajouter des articles</h2></div><div class="menu">
+  <button type="button" data-a="abs">📥 Depuis une sauvegarde AbsoluTCG<br><span class="note">Choisis le fichier .json de sauvegarde, puis coche les articles à vendre.</span></button>
+  <button type="button" data-a="gradee">🏅 Nouvelle carte gradée (saisie)</button>
+  <button type="button" data-a="non_gradee">🃏 Nouvelle carte non gradée (saisie)</button>
+  <button type="button" data-a="scelle">📦 Nouveau produit scellé (saisie)</button></div>`);
+  o.querySelector('[data-a=x]').onclick=()=>o.close();
+  o.querySelector('[data-a=abs]').onclick=()=>{o.close();$('#fAbs').click();};
+  ['gradee','non_gradee','scelle'].forEach(c=>o.querySelector(`[data-a=${c}]`).onclick=async()=>{const it=base('man-'+Date.now(),c);it.src='saisie manuelle';it.nom='';
+    if(c==='scelle')Object.assign(it,{type:'',designation:'',etatScelle:ETATS_SCELLE[0],quantite:1});if(c==='non_gradee')it.etat='Near Mint';
+    await addItems([it]);o.close();openItem(it.id);});}
+async function importAbs(file){let d;try{d=JSON.parse(await file.text());}catch(e){alert('Fichier illisible.');return;}
+  if(!d||!(Array.isArray(d.graded)||Array.isArray(d.sealed))){alert("Ce fichier ne ressemble pas à une sauvegarde AbsoluTCG (cartes gradées / scellés introuvables).");return;}
+  const have=new Set(items.map(i=>i.id));
+  const G=(d.graded||[]).filter(g=>g&&g.id&&!have.has(g.id)).map(fromGraded),S=(d.sealed||[]).filter(s=>s&&s.id&&!have.has(s.id)).map(fromSealed);
+  let tab=S.length?'scelle':'gradee';const chk=new Set();
+  const o=modal(`<div class="mh"><button class="ibtn" type="button" data-a="x">✕</button><h2>Import AbsoluTCG</h2></div>
+   <div class="sec"><div class="tabs"><button type="button" class="chip" data-t="gradee">Gradées (${G.length})</button><button type="button" class="chip" data-t="scelle">Scellés (${S.length})</button></div>
+   <label><input id="pq" type="search" placeholder="Rechercher…"></label><p class="note">Les articles déjà présents dans l'appli ne sont pas proposés. Prix pré-rempli avec la cotation AbsoluTCG, à vérifier.</p><div id="pl"></div></div>
+   <div class="sec row"><button class="btn" type="button" data-a="ok">Ajouter la sélection (0)</button></div>`);
+  const L=()=>tab==='gradee'?G:S;
+  const draw=()=>{o.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const q=o.querySelector('#pq').value.trim().toLowerCase();
+    const R=L().filter(i=>!q||[i.nom,i.extension,i.type,i.societe,i.numero].join(' ').toLowerCase().includes(q)).slice(0,300);
+    o.querySelector('#pl').innerHTML=R.length?R.map(i=>`<label class="pick"><input type="checkbox" data-id="${esc(i.id)}"${chk.has(i.id)?' checked':''}>${i.img?`<img loading="lazy" src="${esc(i.img)}" alt="" onerror="this.removeAttribute('src')">`:'<span class="noimg"></span>'}<span class="pl"><b>${esc(i.nom)}</b><br>${esc(i.cat==='scelle'?j([i.type,i.extension,'stock '+(i.stock??'?')]):j([i.extension,i.numero,i.societe,i.note]))}</span><span>${eur(i.prix)}</span></label>`).join(''):'<p class="note">Aucun article.</p>';
+    o.querySelectorAll('#pl input').forEach(c=>c.onchange=()=>{c.checked?chk.add(c.dataset.id):chk.delete(c.dataset.id);o.querySelector('[data-a=ok]').textContent=`Ajouter la sélection (${chk.size})`;});};
+  o.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();});o.querySelector('#pq').addEventListener('input',draw);
+  o.querySelector('[data-a=x]').onclick=()=>o.close();
+  o.querySelector('[data-a=ok]').onclick=async()=>{const sel=G.concat(S).filter(i=>chk.has(i.id));if(!sel.length){toast('Aucun article coché');return;}await addItems(sel);o.close();filter='a_publier';render();toast(sel.length+' article(s) ajouté(s)');};
+  draw();}
 
 /* ---------- menu, sauvegarde ---------- */
 function blobToDataURL(b){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});}
@@ -244,16 +334,16 @@ async function exportBackup(){toast('Préparation de la sauvegarde…');const ps
   const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download=`absolutcg-ventes_sauvegarde_${today()}.json`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
   localStorage.setItem('atv_lastBackup',today());toast('Sauvegarde téléchargée');}
 async function importBackup(file){let d;try{d=JSON.parse(await file.text());}catch(e){alert('Fichier illisible.');return;}
-  if(d.app!=='absolutcg-ventes'||!Array.isArray(d.items)){alert("Ce fichier n'est pas une sauvegarde AbsoluTCG Ventes.");return;}
-  if(!confirm(`Restaurer la sauvegarde du ${new Date(d.date).toLocaleString('fr-FR')} ?\n${d.items.length} annonces, ${(d.photos||[]).length} photos.\n\nLes données actuelles de l'appli seront remplacées.`))return;
+  if(d.app!=='absolutcg-ventes'||!Array.isArray(d.items)){alert("Ce fichier n'est pas une sauvegarde AbsoluTCG Ventes.\n\n(Pour importer depuis AbsoluTCG, utilise le bouton ＋.)");return;}
+  if(!confirm(`Restaurer la sauvegarde du ${new Date(d.date).toLocaleString('fr-FR')} ?\n${d.items.length} articles, ${(d.photos||[]).length} photos.\n\nLes données actuelles de l'appli seront remplacées.`))return;
   await rq(os('items','readwrite').clear());await rq(os('photos','readwrite').clear());
-  for(const it of d.items)await put('items',it);
+  for(const it of d.items){migrate(it);await put('items',it);}
   for(const p of d.photos||[]){const blob=await (await fetch(p.data)).blob();await put('photos',{id:p.id,itemId:p.itemId,ord:p.ord,blob});}
   if(d.settings){settings=Object.assign(settings,d.settings);saveSettings();}
   location.reload();}
 function openMenu(){const lb=localStorage.getItem('atv_lastBackup');
   const o=modal(`<div class="mh"><button class="ibtn" type="button" data-a="x">←</button><h2>Menu</h2></div><div class="menu">
-  <button type="button" data-a="exp">💾 Sauvegarder (annonces + photos)<br><span class="note">Dernière sauvegarde : ${lb?frDate(lb):'jamais'}</span></button>
+  <button type="button" data-a="exp">💾 Sauvegarder (articles + photos)<br><span class="note">Dernière sauvegarde : ${lb?frDate(lb):'jamais'}</span></button>
   <button type="button" data-a="imp">📂 Restaurer une sauvegarde</button>
   <button type="button" data-a="seuil">⏱️ Délai avant « À republier » : ${settings.seuil} jours</button>
   <button type="button" data-a="vint">🛍️ Ouvrir mon dressing Vinted</button>
@@ -265,9 +355,11 @@ function openMenu(){const lb=localStorage.getItem('atv_lastBackup');
 /* ---------- démarrage ---------- */
 async function init(){loadSettings();db=await openDB();items=await getAll('items');
   if(!items.length&&!localStorage.getItem('atv_seeded')){for(const it of SEED)await put('items',it);localStorage.setItem('atv_seeded','1');items=await getAll('items');toast(items.length+' cartes importées');}
+  for(const it of items)if(migrate(it))await put('items',it);
   const ps=await getAll('photos');const first={};ps.forEach(p=>{if(!first[p.itemId]||p.ord<first[p.itemId].ord)first[p.itemId]=p;});Object.values(first).forEach(p=>thumbs[p.itemId]=URL.createObjectURL(p.blob));
-  $('#q').addEventListener('input',render);$('#sort').addEventListener('change',render);$('#bMenu').onclick=openMenu;
+  $('#q').addEventListener('input',render);$('#sort').addEventListener('change',render);$('#cat').addEventListener('change',render);$('#bMenu').onclick=openMenu;$('#bAdd').onclick=openAdd;
   $('#fImport').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importBackup(f);};
+  $('#fAbs').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importAbs(f);};
   render();
   if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
 init().catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="color:#c0392b;padding:14px">Erreur au démarrage : '+esc(e.message)+'</p>');});
